@@ -1,0 +1,532 @@
+
+/* GOOGLE & FONTSHARE FONTS */
+
+@import url('https://api.fontshare.com/v2/css?f[]=telma@400,500,700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap');
+
+
+/* COLOR PALETTE */
+
+:root {
+    --green: #203B30;
+    --gold: #C4A46B;
+    --champagne: #F3EBDF;
+    --burgundy: #702C3E;
+    --black: #211D19;
+
+    --heading-font: 'Telma', Georgia, serif;
+    --body-font: 'Jost', sans-serif;
+}
+
+
+/* GLOBAL STYLES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--champagne);
+    color: var(--green);
+    font-family: var(--body-font);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--burgundy);
+    outline-offset: 5px;
+}
+
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 90px;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--green);
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+}
+
+
+/* HEADER ICONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-actions a {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.header-actions svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+}
+
+.header-actions a:hover svg {
+    stroke: var(--burgundy);
+}
+
+#cart-count {
+    font-size: 11px;
+    margin-left: 5px;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: calc(100svh - 160px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 15px 0 30px;
+}
+
+
+/* LARGE BACKGROUND TEXT */
+
+.background-text {
+    position: absolute;
+    top: 15%;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    user-select: none;
+}
+
+.background-text span {
+    font-family: var(--heading-font);
+    font-size: clamp(70px, 12vw, 210px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--green);
+    opacity: 0.09;
+}
+
+.background-text span:first-child {
+    transform: translateX(-8%);
+}
+
+.background-text span:last-child {
+    transform: translateX(8%);
+}
+
+
+/* 3D CAROUSEL */
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: clamp(300px, 52vh, 500px);
+    perspective: 1200px;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.carousel:active {
+    cursor: grabbing;
+}
+
+.carousel-track {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+
+/* CAROUSEL PRODUCT CARDS */
+
+.product-card {
+    position: absolute;
+    width: clamp(175px, 21vw, 300px);
+    height: 88%;
+    background: #D4C6B5;
+    border: 1px solid rgba(32, 59, 48, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+
+    box-shadow: 12px 20px 30px rgba(33, 29, 25, 0.17);
+
+    transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease,
+        filter 0.5s ease;
+
+    filter: brightness(0.8);
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+}
+
+.product-card.selected {
+    filter: brightness(1);
+    border-color: var(--gold);
+}
+
+.product-card:hover {
+    filter: brightness(1);
+}
+
+
+/* PRODUCT INFORMATION */
+
+.product-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(15px, 5vw, 75px);
+    padding: 15px 20px 25px;
+    z-index: 10;
+}
+
+.product-details {
+    text-align: center;
+    width: min(420px, 65vw);
+}
+
+#product-category {
+    color: var(--burgundy);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+#product-name {
+    font-family: var(--heading-font);
+    font-size: clamp(28px, 4vw, 50px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+#product-price {
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 12px 0 18px;
+}
+
+#product-link {
+    display: inline-block;
+    border-bottom: 1px solid var(--green);
+    padding: 0 0 5px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+#product-link:hover {
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+}
+
+
+/* CAROUSEL ARROWS */
+
+.arrow {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    font-size: 28px;
+    font-weight: 300;
+    transition: transform 0.3s ease;
+}
+
+#prev:hover {
+    transform: translateX(-5px);
+}
+
+#next:hover {
+    transform: translateX(5px);
+}
+
+
+/* INTERACTIVE TIMELINE */
+
+.timeline {
+    width: 85%;
+    height: 25px;
+    margin: 15px auto 0;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    background: var(--green);
+    opacity: 0.5;
+}
+
+.tick {
+    width: 20px;
+    height: 25px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.tick::after {
+    content: '';
+    background: var(--green);
+    width: 1px;
+    height: 12px;
+    transition: all 0.3s ease;
+}
+
+.tick.selected::after {
+    width: 10px;
+    height: 10px;
+    background: var(--burgundy);
+    border-radius: 50%;
+}
+
+.tick:hover::after {
+    background: var(--burgundy);
+}
+
+
+/* COLLECTION CATEGORIES */
+
+.categories {
+    display: flex;
+    justify-content: space-between;
+    width: 85%;
+    margin: 10px auto 0;
+    position: relative;
+}
+
+.categories a {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.categories a:hover {
+    color: var(--burgundy);
+}
+
+
+/* FOOTER */
+
+footer {
+    min-height: 70px;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(32, 59, 48, 0.15);
+}
+
+footer p,
+footer a {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+footer a:hover {
+    color: var(--burgundy);
+}
+
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    nav {
+        gap: 18px;
+    }
+
+    nav a {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .hero {
+        min-height: calc(100svh - 200px);
+    }
+
+    .carousel {
+        height: clamp(280px, 43svh, 400px);
+    }
+
+    .background-text {
+        top: 20%;
+    }
+
+    .background-text span {
+        font-size: 18vw;
+    }
+
+    .product-info {
+        gap: 5px;
+    }
+
+    #product-name {
+        font-size: 32px;
+    }
+
+    .arrow {
+        width: 35px;
+        font-size: 24px;
+    }
+
+    .categories a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        text-align: center;
+    }
+
+    footer p {
+        width: 100%;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+
+#wishlist-count {
+    font-size: 11px;
+    margin-left: 5px;
+}

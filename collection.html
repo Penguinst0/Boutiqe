@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Flabia's Vision</title>
+    <link rel="stylesheet" href="collection.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="home.html" class="logo">Flabia's Vision</a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="collection.html" class="active">Collections</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="wishlist.html" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                </svg>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 7h14l2 15H3L5 7Z"/>
+                    <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- COLLECTION HERO -->
+    <section class="collection-hero">
+        <h1>The Collections</h1>
+        <p>Timeless traditions, beautifully reimagined.</p>
+    </section>
+
+
+    <!-- COLLECTION SECTION -->
+    <main class="collection">
+
+        <!-- FILTERS -->
+        <div class="filter-bar">
+
+            <div class="category-filter">
+                <button class="filter-btn active" data-category="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-category="sarees">
+                    Sarees
+                </button>
+
+                <button class="filter-btn" data-category="kurta-sets">
+                    Kurta Sets
+                </button>
+
+                <button class="filter-btn" data-category="kalamkari">
+                    Kalamkari
+                </button>
+            </div>
+
+            <div class="filter-actions">
+
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="10" cy="10" r="7"/>
+                        <path d="m15 15 6 6"/>
+                    </svg>
+
+                    <input type="search"
+                           id="search"
+                           placeholder="Search products"
+                           aria-label="Search products">
+                </div>
+
+                <select id="sort" aria-label="Sort products">
+                    <option value="default">Sort by</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="name">Name: A–Z</option>
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT COUNT -->
+        <div class="collection-info">
+            <p id="product-count" aria-live="polite">0 Products</p>
+        </div>
+
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="product-grid"></div>
+
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="empty-state" hidden>
+            <h2>No products found.</h2>
+            <button id="reset-filters">View All Products</button>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Flabia's Vision</p>
+
+        <a href="collection.html">Explore Collections</a>
+
+        <a href="https://www.instagram.com/flabias_vision/"
+           target="_blank" rel="noopener noreferrer">
+            Instagram ↗
+        </a>
+    </footer>
+
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Product Data
+
+        const products = [
+            {
+                id: 1,
+                name: "The Golden Drape",
+                category: "Sarees",
+                price: 6500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0SIEV10E8MaQry9Delgoaz8gZ6IlH8pMXRBer-g8pGSwDKCffcMInglY&s=10"
+            },
+            {
+                id: 2,
+                name: "The Floral Edit",
+                category: "Sarees",
+                price: 5500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTLbxzluS5hoF4PHynwsU0ssZZrg9-FttMWvNKYrq3A&s=10"
+            },
+            {
+                id: 3,
+                name: "The Olive Ensemble",
+                category: "Kurta Sets",
+                price: 4500,
+                image: "https://mishuuu.com/cdn/shop/files/l2_c4d2d1b5-aa2c-404d-a57a-a7ef1f405a6e.jpg?v=1797594768&width=1000"
+            },
+            {
+                id: 4,
+                name: "The Crimson Edit",
+                category: "Sarees",
+                price: 8500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRptJHqQBPhGhaX4UNsvS6mpbJe6qAmgUbnc7z5dO6dw&s=10"
+            },
+            {
+                id: 5,
+                name: "The Rose Collection",
+                category: "Sarees",
+                price: 7500,
+                image: "https://thesaffronhouse.com/cdn/shop/files/6_35.jpg?v=1785327280&width=1080"
+            },
+            {
+                id: 6,
+                name: "Handpainted Heritage",
+                category: "Kalamkari",
+                price: 9500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpXIcZqjEur3s4bK1PI5RmLckve67lM2Ontj3Es6gwksoJrJe5gcLwH8VQ&s=10"
+            },
+            {
+                id: 7,
+                name: "The Ivory Ensemble",
+                category: "Kurta Sets",
+                price: 5000,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyM3lklGmrzGyjevHr_GugMSTPry7-ZWYS86wpj5gX__kXLtqZSiJ8pqM&s=10"
+            }
+        ];
+
+
+        // Elements
+
+        const grid = document.getElementById("product-grid");
+        const search = document.getElementById("search");
+        const sort = document.getElementById("sort");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+
+        let selectedCategory = "all";
+
+        let wishlist = JSON.parse(
+            localStorage.getItem("wishlist") || "[]"
+        );
+
+
+        // Get Category from Homepage URL
+
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("category");
+
+        if (["sarees", "kurta-sets", "kalamkari"].includes(category)) {
+            selectedCategory = category;
+        }
+
+
+        // Display Products
+
+        function displayProducts(animate = true) {
+
+            const searchValue = search.value.toLowerCase().trim();
+
+            let filteredProducts = products.filter(product => {
+
+                const productCategory = product.category
+                    .toLowerCase()
+                    .replaceAll(" ", "-");
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    productCategory === selectedCategory;
+
+                const matchesSearch =
+                    (product.name + " " + product.category)
+                    .toLowerCase()
+                    .includes(searchValue);
+
+                return matchesCategory && matchesSearch;
+            });
+
+
+            // Sort Products
+
+            if (sort.value === "low") {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            }
+
+            if (sort.value === "high") {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            }
+
+            if (sort.value === "name") {
+                filteredProducts.sort((a, b) =>
+                    a.name.localeCompare(b.name)
+                );
+            }
+
+
+            // Product Count
+
+            document.getElementById("product-count").textContent =
+                `${filteredProducts.length} Products`;
+
+            document.getElementById("empty-state").hidden =
+                filteredProducts.length !== 0;
+
+
+            // Generate Product Cards
+
+            grid.innerHTML = filteredProducts.map(product => {
+
+                const saved = wishlist.some(item =>
+                    item.id === product.id
+                );
+
+                return `
+                    <article class="product-card">
+
+                        <div class="product-image">
+
+                            <a href="product.html?id=${product.id}">
+                                <img src="${product.image}"
+                                     alt="${product.name}"
+                                     loading="lazy">
+                            </a>
+
+                            <button
+                                class="wishlist-btn ${saved ? "saved" : ""}"
+                                onclick="toggleWishlist(${product.id}, this)"
+                                aria-label="${saved ? "Remove from wishlist" : "Add to wishlist"}"
+                                aria-pressed="${saved}">
+
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                                </svg>
+
+                            </button>
+
+                            <a href="product.html?id=${product.id}"
+                               class="view-product">
+                                View Product ↗
+                            </a>
+
+                        </div>
+
+                        <div class="product-details">
+
+                            <p class="product-category">
+                                ${product.category}
+                            </p>
+
+                            <a href="product.html?id=${product.id}">
+                                <h2>${product.name}</h2>
+                            </a>
+
+                            <p class="price">
+                                NPR ${product.price.toLocaleString("en-IN")}
+                            </p>
+
+                        </div>
+
+                    </article>
+                `;
+
+            }).join("");
+
+
+            // Product Animation
+
+            if (animate && window.gsap &&
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+                gsap.fromTo(".product-card",
+                    { opacity: 0, y: 20 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.5,
+                        stagger: 0.06
+                    }
+                );
+            }
+        }
+
+
+        // Category Filters
+
+        function updateFilters() {
+
+            filterButtons.forEach(button => {
+
+                const active =
+                    button.dataset.category === selectedCategory;
+
+                button.classList.toggle("active", active);
+                button.setAttribute("aria-pressed", active);
+            });
+        }
+
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                selectedCategory = button.dataset.category;
+
+                updateFilters();
+                displayProducts();
+            });
+        });
+
+
+        // Search and Sort
+
+        search.addEventListener("input", () => displayProducts(false));
+        sort.addEventListener("change", () => displayProducts());
+
+
+        // Reset Filters
+
+        document.getElementById("reset-filters").onclick = () => {
+
+            selectedCategory = "all";
+            search.value = "";
+            sort.value = "default";
+
+            updateFilters();
+            displayProducts();
+        };
+
+
+        // Wishlist
+
+        function toggleWishlist(id, button) {
+
+            const product = products.find(item => item.id === id);
+
+            const saved = wishlist.some(item => item.id === id);
+
+            if (saved) {
+                wishlist = wishlist.filter(item => item.id !== id);
+            } else {
+                wishlist.push(product);
+            }
+
+            localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+            button.classList.toggle("saved", !saved);
+
+            button.setAttribute("aria-pressed", !saved);
+
+            button.setAttribute("aria-label",
+                saved ? "Add to wishlist" : "Remove from wishlist"
+            );
+        }
+
+
+        // Cart Count
+
+        function updateCartCount() {
+
+            const cart = JSON.parse(
+                localStorage.getItem("cart") || "[]"
+            );
+
+            document.getElementById("cart-count").textContent =
+                cart.reduce((total, item) =>
+                    total + Number(item.quantity || 1), 0
+                );
+        }
+
+
+        window.addEventListener("pageshow", () => {
+
+            wishlist = JSON.parse(
+                localStorage.getItem("wishlist") || "[]"
+            );
+
+            updateCartCount();
+            displayProducts(false);
+        });
+
+
+        // Initialize Page
+
+        updateFilters();
+        displayProducts();
+        updateCartCount();
+
+        function updateWishlistCount() {
+
+    const wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    document.getElementById("wishlist-count").textContent =
+        wishlist.length;
+}
+
+updateWishlistCount();
+
+window.addEventListener("pageshow", updateWishlistCount);
+
+    </script>
+
+</body>
+</html>

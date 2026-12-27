@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product | Flabia's Vision</title>
+    <link rel="stylesheet" href="product.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="home.html" class="logo">Flabia's Vision</a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="collection.html" class="active">Collections</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="wishlist.html" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                </svg>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 7h14l2 15H3L5 7Z"/>
+                    <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb">
+
+        <a href="home.html">Home</a>
+        <span>/</span>
+
+        <a href="collection.html">Collections</a>
+        <span>/</span>
+
+        <span id="breadcrumb-name"></span>
+
+    </div>
+
+
+    <!-- PRODUCT SECTION -->
+    <main>
+
+        <section class="product-section" id="product-section">
+
+            <!-- PRODUCT GALLERY -->
+            <div class="product-gallery">
+
+                <div class="main-image" id="main-image">
+
+                    <img id="product-image" src="" alt="">
+
+                    <button class="zoom-btn"
+                            id="zoom-btn"
+                            aria-label="Enlarge product image">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="10" cy="10" r="7"/>
+                            <path d="m15 15 6 6"/>
+                            <path d="M7 10h6M10 7v6"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT DETAILS -->
+            <div class="product-info">
+
+                <p class="category" id="product-category"></p>
+
+                <h1 id="product-name"></h1>
+
+                <p class="price" id="product-price"></p>
+
+                <div class="divider"></div>
+
+                <p class="description" id="product-description"></p>
+
+
+                <!-- SIZE SELECTION -->
+                <div class="size-section">
+
+                    <h3>Select Size</h3>
+
+                    <div class="size-options" id="size-options"></div>
+
+                    <p class="size-error" id="size-error" hidden>
+                        Please select a size.
+                    </p>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+                <div class="quantity-section">
+
+                    <h3>Quantity</h3>
+
+                    <div class="quantity-box">
+
+                        <button id="minus" aria-label="Decrease quantity">
+                            −
+                        </button>
+
+                        <span id="quantity">1</span>
+
+                        <button id="plus" aria-label="Increase quantity">
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCT ACTIONS -->
+                <div class="product-actions">
+
+                    <button class="add-cart" id="add-cart">
+                        Add to Cart
+                    </button>
+
+                    <button class="wishlist-btn"
+                            id="wishlist-btn"
+                            aria-label="Add to wishlist"
+                            aria-pressed="false">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                <button class="buy-now" id="buy-now">
+                    Buy Now
+                </button>
+
+
+                <!-- STATUS MESSAGE -->
+                <p id="status-message" aria-live="polite"></p>
+
+
+                <!-- PRODUCT INFORMATION -->
+                <div class="product-extra">
+
+                    <details>
+                        <summary>Product Details</summary>
+                        <p id="extra-description"></p>
+                    </details>
+
+                    <details>
+                        <summary>Care Instructions</summary>
+                        <p>
+                            Follow the garment's care label.
+                            Store in a cool, dry place away from
+                            direct sunlight.
+                        </p>
+                    </details>
+
+                    <details>
+                        <summary>Shipping & Delivery</summary>
+                        <p>
+                            Please contact us for available shipping
+                            options, delivery charges and delivery times.
+                        </p>
+
+                        <a href="contact.html">Contact Us ↗</a>
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RELATED PRODUCTS -->
+        <section class="related-section">
+
+            <div class="related-heading">
+
+                <h2>You May Also Like</h2>
+
+                <a href="collection.html">View All ↗</a>
+
+            </div>
+
+            <div class="related-grid" id="related-grid"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- IMAGE LIGHTBOX -->
+    <dialog class="lightbox" id="lightbox">
+
+        <button class="close-lightbox"
+                id="close-lightbox"
+                aria-label="Close image">
+            ×
+        </button>
+
+        <img id="lightbox-image" src="" alt="">
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Flabia's Vision</p>
+
+        <a href="collection.html">Explore Collections</a>
+
+        <a href="https://www.instagram.com/flabias_vision/"
+           target="_blank" rel="noopener noreferrer">
+            Instagram ↗
+        </a>
+    </footer>
+
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Product Data
+
+        const products = [
+            {
+                id: 1,
+                name: "The Golden Drape",
+                category: "Sarees",
+                price: 6500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0SIEV10E8MaQry9Delgoaz8gZ6IlH8pMXRBer-g8pGSwDKCffcMInglY&s=10",
+                description: "An elegant golden drape inspired by timeless traditional fashion."
+            },
+            {
+                id: 2,
+                name: "The Floral Edit",
+                category: "Sarees",
+                price: 5500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTLbxzluS5hoF4PHynwsU0ssZZrg9-FttMWvNKYrq3A&s=10",
+                description: "A delicate floral saree with a graceful and feminine aesthetic."
+            },
+            {
+                id: 3,
+                name: "The Olive Ensemble",
+                category: "Kurta Sets",
+                price: 4500,
+                image: "https://mishuuu.com/cdn/shop/files/l2_c4d2d1b5-aa2c-404d-a57a-a7ef1f405a6e.jpg?v=1797594768&width=1000",
+                description: "A sophisticated olive ensemble designed for effortless elegance."
+            },
+            {
+                id: 4,
+                name: "The Crimson Edit",
+                category: "Sarees",
+                price: 8500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRptJHqQBPhGhaX4UNsvS6mpbJe6qAmgUbnc7z5dO6dw&s=10",
+                description: "A striking crimson saree that celebrates traditional elegance and contemporary style."
+            },
+            {
+                id: 5,
+                name: "The Rose Collection",
+                category: "Sarees",
+                price: 7500,
+                image: "https://thesaffronhouse.com/cdn/shop/files/6_35.jpg?v=1785327280&width=1080",
+                description: "A romantic rose-toned saree with an understated luxury aesthetic."
+            },
+            {
+                id: 6,
+                name: "Handpainted Heritage",
+                category: "Kalamkari",
+                price: 9500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpXIcZqjEur3s4bK1PI5RmLckve67lM2Ontj3Es6gwksoJrJe5gcLwH8VQ&s=10",
+                description: "A traditional Kalamkari-inspired piece celebrating artistic expression and heritage."
+            },
+            {
+                id: 7,
+                name: "The Ivory Ensemble",
+                category: "Kurta Sets",
+                price: 5000,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyM3lklGmrzGyjevHr_GugMSTPry7-ZWYS86wpj5gX__kXLtqZSiJ8pqM&s=10",
+                description: "A timeless ivory ensemble with a refined and graceful silhouette."
+            }
+        ];
+
+
+        // Get Product ID from URL
+
+        const params = new URLSearchParams(window.location.search);
+        const productId = Number(params.get("id") || 1);
+
+        const product = products.find(item => item.id === productId);
+
+
+        // LocalStorage
+
+        let cart = JSON.parse(
+            localStorage.getItem("cart") || "[]"
+        );
+
+        let wishlist = JSON.parse(
+            localStorage.getItem("wishlist") || "[]"
+        );
+
+
+        let quantity = 1;
+        let selectedSize = null;
+        let messageTimer;
+
+        const wishlistButton = document.getElementById("wishlist-btn");
+
+
+        // Display Product
+
+        function displayProduct() {
+
+            document.title = `${product.name} | Flabia's Vision`;
+
+            document.getElementById("breadcrumb-name").textContent =
+                product.name;
+
+            document.getElementById("product-name").textContent =
+                product.name;
+
+            document.getElementById("product-category").textContent =
+                product.category;
+
+            document.getElementById("product-price").textContent =
+                `NPR ${product.price.toLocaleString("en-IN")}`;
+
+            document.getElementById("product-description").textContent =
+                product.description;
+
+            document.getElementById("extra-description").textContent =
+                product.description;
+
+            document.getElementById("product-image").src =
+                product.image;
+
+            document.getElementById("product-image").alt =
+                product.name;
+
+            document.getElementById("lightbox-image").src =
+                product.image;
+
+            document.getElementById("lightbox-image").alt =
+                product.name;
+
+
+            // Sizes
+
+            const sizes = product.category === "Kurta Sets"
+                ? ["S", "M", "L", "XL"]
+                : ["Free Size"];
+
+            const sizeContainer = document.getElementById("size-options");
+
+            sizeContainer.innerHTML = sizes.map(size => `
+                <button class="size-btn"
+                        data-size="${size}"
+                        aria-pressed="false">
+                    ${size}
+                </button>
+            `).join("");
+
+
+            document.querySelectorAll(".size-btn").forEach(button => {
+
+                button.addEventListener("click", () => {
+
+                    selectedSize = button.dataset.size;
+
+                    document.querySelectorAll(".size-btn").forEach(btn => {
+                        btn.classList.remove("selected");
+                        btn.setAttribute("aria-pressed", "false");
+                    });
+
+                    button.classList.add("selected");
+                    button.setAttribute("aria-pressed", "true");
+
+                    document.getElementById("size-error").hidden = true;
+                });
+            });
+
+
+            // Automatically Select Free Size
+
+            if (sizes.length === 1) {
+                sizeContainer.querySelector("button").click();
+            }
+
+            updateWishlistButton();
+        }
+
+
+        // Quantity Selection
+
+        document.getElementById("plus").onclick = () => {
+
+            if (quantity < 10) quantity++;
+
+            document.getElementById("quantity").textContent =
+                quantity;
+        };
+
+        document.getElementById("minus").onclick = () => {
+
+            if (quantity > 1) quantity--;
+
+            document.getElementById("quantity").textContent =
+                quantity;
+        };
+
+
+        // Add Product to Cart
+
+        function addToCart() {
+
+            if (!selectedSize) {
+
+                document.getElementById("size-error").hidden = false;
+
+                document.querySelector(".size-btn").focus();
+
+                return false;
+            }
+
+            cart = JSON.parse(
+                localStorage.getItem("cart") || "[]"
+            );
+
+            const existingProduct = cart.find(item =>
+                item.id === product.id &&
+                item.size === selectedSize
+            );
+
+            if (existingProduct) {
+
+                existingProduct.quantity += quantity;
+
+            } else {
+
+                cart.push({
+                    ...product,
+                    size: selectedSize,
+                    quantity: quantity
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            updateCartCount();
+
+            showMessage("Product added to your cart.");
+
+            return true;
+        }
+
+        document.getElementById("add-cart").onclick = addToCart;
+
+
+        // Buy Now
+
+        document.getElementById("buy-now").onclick = () => {
+
+            if (addToCart()) {
+
+                window.location.href = "checkout.html";
+            }
+        };
+
+
+        // Wishlist
+
+        function updateWishlistButton() {
+
+            const saved = wishlist.some(item =>
+                item.id === product.id
+            );
+
+            wishlistButton.classList.toggle("saved", saved);
+
+            wishlistButton.setAttribute("aria-pressed", saved);
+
+            wishlistButton.setAttribute("aria-label",
+                saved ? "Remove from wishlist" : "Add to wishlist"
+            );
+        }
+
+
+        wishlistButton.onclick = () => {
+
+            wishlist = JSON.parse(
+                localStorage.getItem("wishlist") || "[]"
+            );
+
+            const saved = wishlist.some(item =>
+                item.id === product.id
+            );
+
+            if (saved) {
+
+                wishlist = wishlist.filter(item =>
+                    item.id !== product.id
+                );
+
+                showMessage("Removed from your wishlist.");
+
+            } else {
+
+                wishlist.push(product);
+
+                showMessage("Added to your wishlist.");
+            }
+
+            localStorage.setItem(
+                "wishlist",
+                JSON.stringify(wishlist)
+            );
+
+            updateWishlistButton();
+        };
+
+
+        // Cart Count
+
+        function updateCartCount() {
+
+            const savedCart = JSON.parse(
+                localStorage.getItem("cart") || "[]"
+            );
+
+            document.getElementById("cart-count").textContent =
+                savedCart.reduce((total, item) =>
+                    total + Number(item.quantity || 1), 0
+                );
+        }
+
+
+        // Status Message
+
+        function showMessage(message) {
+
+            clearTimeout(messageTimer);
+
+            const status = document.getElementById("status-message");
+
+            status.textContent = message;
+
+            messageTimer = setTimeout(() => {
+                status.textContent = "";
+            }, 3000);
+        }
+
+
+        // Image Zoom
+
+        const mainImage = document.getElementById("main-image");
+        const image = document.getElementById("product-image");
+
+        mainImage.addEventListener("mousemove", (event) => {
+
+            const rect = mainImage.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width * 100;
+            const y = (event.clientY - rect.top) / rect.height * 100;
+
+            image.style.transformOrigin = `${x}% ${y}%`;
+        });
+
+        mainImage.addEventListener("mouseleave", () => {
+            image.style.transformOrigin = "center";
+        });
+
+
+        // Fullscreen Image
+
+        const lightbox = document.getElementById("lightbox");
+
+        document.getElementById("zoom-btn").onclick = () => {
+            lightbox.showModal();
+        };
+
+        document.getElementById("close-lightbox").onclick = () => {
+            lightbox.close();
+        };
+
+        lightbox.addEventListener("click", (event) => {
+
+            if (event.target === lightbox) {
+                lightbox.close();
+            }
+        });
+
+
+        // Related Products
+
+        function displayRelatedProducts() {
+
+            const sameCategory = products.filter(item =>
+                item.id !== product.id &&
+                item.category === product.category
+            );
+
+            const otherProducts = products.filter(item =>
+                item.id !== product.id &&
+                item.category !== product.category
+            );
+
+            const related = [...sameCategory, ...otherProducts].slice(0, 4);
+
+            document.getElementById("related-grid").innerHTML =
+                related.map(item => `
+
+                    <article class="related-card">
+
+                        <a href="product.html?id=${item.id}">
+
+                            <div class="related-image">
+
+                                <img src="${item.image}"
+                                     alt="${item.name}"
+                                     loading="lazy">
+
+                            </div>
+
+                            <p class="category">${item.category}</p>
+
+                            <h3>${item.name}</h3>
+
+                            <p class="related-price">
+                                NPR ${item.price.toLocaleString("en-IN")}
+                            </p>
+
+                        </a>
+
+                    </article>
+
+                `).join("");
+        }
+
+
+        // Initialize Page
+
+        if (!product) {
+
+            document.querySelector("main").innerHTML = `
+                <section class="not-found">
+
+                    <h1>Product not found.</h1>
+
+                    <a href="collection.html">
+                        Return to Collections
+                    </a>
+
+                </section>
+            `;
+
+            document.getElementById("breadcrumb-name").textContent =
+                "Product not found";
+
+        } else {
+
+            displayProduct();
+            displayRelatedProducts();
+
+            if (window.gsap &&
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+                gsap.fromTo(".product-gallery, .product-info",
+                    { opacity: 0, y: 20 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.7,
+                        stagger: 0.15
+                    }
+                );
+            }
+        }
+
+        updateCartCount();
+
+
+        window.addEventListener("pageshow", () => {
+
+            wishlist = JSON.parse(
+                localStorage.getItem("wishlist") || "[]"
+            );
+
+            updateCartCount();
+
+            if (product) updateWishlistButton();
+        });
+
+        function updateWishlistCount() {
+
+    const wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    document.getElementById("wishlist-count").textContent =
+        wishlist.length;
+}
+
+updateWishlistCount();
+
+window.addEventListener("pageshow", updateWishlistCount);
+
+    </script>
+
+</body>
+</html>

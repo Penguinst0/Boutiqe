@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flabia's Vision | Home</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="home.html" class="logo">Flabia's Vision</a>
+
+        <nav>
+            <a href="home.html" class="active">Home</a>
+            <a href="collection.html">Collections</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="wishlist.html" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                </svg>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 7h14l2 15H3L5 7Z"/>
+                    <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- MAIN HERO -->
+    <main class="hero">
+
+        <!-- Background Typography -->
+        <div class="background-text" aria-hidden="true">
+            <span>Timeless</span>
+            <span>Tradition</span>
+        </div>
+
+        <!-- Interactive Carousel -->
+        <section class="carousel" id="carousel"
+                 aria-label="Featured products">
+            <div class="carousel-track" id="carousel-track"></div>
+        </section>
+
+        <!-- Product Information -->
+        <section class="product-info">
+
+            <button class="arrow" id="prev"
+                    aria-label="Previous product">←</button>
+
+            <div class="product-details" aria-live="polite">
+                <p id="product-category"></p>
+                <h1 id="product-name"></h1>
+                <p id="product-price"></p>
+
+                <a href="product.html" id="product-link">
+                    Explore Product ↗
+                </a>
+            </div>
+
+            <button class="arrow" id="next"
+                    aria-label="Next product">→</button>
+
+        </section>
+
+        <!-- Carousel Progress -->
+        <div class="timeline" id="timeline"></div>
+
+        <!-- Collections -->
+        <div class="categories">
+            <a href="collection.html?category=sarees">Sarees</a>
+            <a href="collection.html?category=kurta-sets">Kurta Sets</a>
+            <a href="collection.html?category=kalamkari">Kalamkari</a>
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Flabia's Vision</p>
+
+        <a href="collection.html">Explore Collections</a>
+
+        <a href="https://www.instagram.com/flabias_vision/"
+           target="_blank" rel="noopener noreferrer">
+            Instagram ↗
+        </a>
+    </footer>
+
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script>
+
+        // Product Data
+        const products = [
+            {
+                id: 1,
+                name: "The Golden Drape",
+                category: "Sarees",
+                price: 6500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0SIEV10E8MaQry9Delgoaz8gZ6IlH8pMXRBer-g8pGSwDKCffcMInglY&s=10"
+            },
+            {
+                id: 2,
+                name: "The Floral Edit",
+                category: "Sarees",
+                price: 5500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTLbxzluS5hoF4PHynwsU0ssZZrg9-FttMWvNKYrq3A&s=10"
+            },
+            {
+                id: 3,
+                name: "The Olive Ensemble",
+                category: "Kurta Sets",
+                price: 4500,
+                image: "https://mishuuu.com/cdn/shop/files/l2_c4d2d1b5-aa2c-404d-a57a-a7ef1f405a6e.jpg?v=1797594768&width=1000"
+            },
+            {
+                id: 4,
+                name: "The Crimson Edit",
+                category: "Sarees",
+                price: 8500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRptJHqQBPhGhaX4UNsvS6mpbJe6qAmgUbnc7z5dO6dw&s=10"
+            },
+            {
+                id: 5,
+                name: "The Rose Collection",
+                category: "Sarees",
+                price: 7500,
+                image: "https://thesaffronhouse.com/cdn/shop/files/6_35.jpg?v=1785327280&width=1080"
+            },
+            {
+                id: 6,
+                name: "Handpainted Heritage",
+                category: "Kalamkari",
+                price: 9500,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpXIcZqjEur3s4bK1PI5RmLckve67lM2Ontj3Es6gwksoJrJe5gcLwH8VQ&s=10"
+            },
+            {
+                id: 7,
+                name: "The Ivory Ensemble",
+                category: "Kurta Sets",
+                price: 5000,
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyM3lklGmrzGyjevHr_GugMSTPry7-ZWYS86wpj5gX__kXLtqZSiJ8pqM&s=10"
+            }
+        ];
+
+
+        const track = document.getElementById("carousel-track");
+        const timeline = document.getElementById("timeline");
+        const carousel = document.getElementById("carousel");
+
+        let current = 3;
+
+
+        // Create Product Cards
+        products.forEach((product, index) => {
+
+            const card = document.createElement("button");
+
+            card.className = "product-card";
+            card.setAttribute("aria-label", product.name);
+
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}">
+            `;
+
+            card.addEventListener("click", () => {
+                if (current === index) {
+                    window.location.href = `product.html?id=${product.id}`;
+                } else {
+                    current = index;
+                    updateCarousel();
+                }
+            });
+
+            track.appendChild(card);
+
+
+            // Create Timeline Buttons
+            const tick = document.createElement("button");
+
+            tick.className = "tick";
+            tick.setAttribute("aria-label", product.name);
+
+            tick.addEventListener("click", () => {
+                current = index;
+                updateCarousel();
+            });
+
+            timeline.appendChild(tick);
+        });
+
+
+        const cards = document.querySelectorAll(".product-card");
+        const ticks = document.querySelectorAll(".tick");
+
+
+        // Update 3D Carousel
+        function updateCarousel(animate = true) {
+
+            const mobile = window.innerWidth <= 768;
+
+            cards.forEach((card, index) => {
+
+                let distance = index - current;
+                const total = products.length;
+
+                if (distance > total / 2) distance -= total;
+                if (distance < -total / 2) distance += total;
+
+                const absolute = Math.abs(distance);
+
+                const spacing = mobile ? 78 : 145;
+                const x = distance * spacing;
+                const z = -absolute * 90;
+                const rotation = distance * -25;
+                const scale = Math.max(0.65, 1 - absolute * 0.09);
+
+                card.style.transform = `
+                    translateX(${x}px)
+                    translateZ(${z}px)
+                    rotateY(${rotation}deg)
+                    scale(${scale})
+                `;
+
+                card.style.zIndex = 10 - absolute;
+                card.style.opacity = absolute > 3 ? 0 : 1;
+
+                card.classList.toggle("selected", distance === 0);
+
+                ticks[index].classList.toggle("selected", index === current);
+            });
+
+
+            // Update Product Information
+            const product = products[current];
+
+            document.getElementById("product-name").textContent =
+                product.name;
+
+            document.getElementById("product-category").textContent =
+                product.category;
+
+            document.getElementById("product-price").textContent =
+                `NPR ${product.price.toLocaleString("en-IN")}`;
+
+            document.getElementById("product-link").href =
+                `product.html?id=${product.id}`;
+
+
+            // Product Text Animation
+            if (animate && window.gsap &&
+                !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+                gsap.fromTo(".product-details",
+                    { opacity: 0, y: 10 },
+                    { opacity: 1, y: 0, duration: 0.4 }
+                );
+            }
+        }
+
+
+        // Next and Previous
+        function moveCarousel(direction) {
+
+            current =
+                (current + direction + products.length) % products.length;
+
+            updateCarousel();
+        }
+
+        document.getElementById("prev").onclick =
+            () => moveCarousel(-1);
+
+        document.getElementById("next").onclick =
+            () => moveCarousel(1);
+
+
+        // Keyboard Navigation
+        document.addEventListener("keydown", (event) => {
+
+            if (event.key === "ArrowLeft") moveCarousel(-1);
+            if (event.key === "ArrowRight") moveCarousel(1);
+        });
+
+
+        // Mouse Wheel Navigation
+        let wheelLocked = false;
+
+        carousel.addEventListener("wheel", (event) => {
+
+            event.preventDefault();
+
+            if (wheelLocked) return;
+
+            const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+                ? event.deltaX : event.deltaY;
+
+            if (Math.abs(delta) < 5) return;
+
+            wheelLocked = true;
+
+            moveCarousel(delta > 0 ? 1 : -1);
+
+            setTimeout(() => {
+                wheelLocked = false;
+            }, 350);
+
+        }, { passive: false });
+
+
+        // Drag and Swipe Navigation
+        let startX = null;
+        let dragged = false;
+
+        carousel.addEventListener("pointerdown", (event) => {
+            startX = event.clientX;
+            dragged = false;
+        });
+
+        window.addEventListener("pointerup", (event) => {
+
+            if (startX === null) return;
+
+            const distance = event.clientX - startX;
+
+            if (Math.abs(distance) > 40) {
+                dragged = true;
+                moveCarousel(distance > 0 ? -1 : 1);
+            }
+
+            startX = null;
+
+            setTimeout(() => {
+                dragged = false;
+            }, 50);
+        });
+
+        carousel.addEventListener("pointercancel", () => {
+            startX = null;
+        });
+
+        carousel.addEventListener("click", (event) => {
+            if (dragged) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        }, true);
+
+
+        // Cart Count
+        function updateCartCount() {
+
+            try {
+                const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+                document.getElementById("cart-count").textContent =
+                    cart.reduce((total, item) => total + Number(item.quantity || 1), 0);
+
+            } catch {
+                document.getElementById("cart-count").textContent = "0";
+            }
+        }
+
+
+        window.addEventListener("resize", () => updateCarousel(false));
+        window.addEventListener("pageshow", updateCartCount);
+
+        updateCarousel();
+        updateCartCount();
+
+        function updateWishlistCount() {
+
+    const wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    document.getElementById("wishlist-count").textContent =
+        wishlist.length;
+}
+
+updateWishlistCount();
+
+window.addEventListener("pageshow", updateWishlistCount);
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | Flabia's Vision</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="home.html" class="logo">Flabia's Vision</a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="collection.html">Collections</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="wishlist.html" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                </svg>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping cart">
+                <svg class="active-cart" viewBox="0 0 24 24">
+                    <path d="M5 7h14l2 15H3L5 7Z"/>
+                    <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+                </svg>
+                <span id="cart-count">0</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- CART HERO -->
+    <section class="cart-hero">
+
+        <h1>Your Shopping Bag</h1>
+
+        <p>A little closer to something beautiful.</p>
+
+    </section>
+
+
+    <!-- CART SECTION -->
+    <main class="cart-section">
+
+        <div class="cart-container" id="cart-container">
+
+            <!-- CART PRODUCTS -->
+            <section class="cart-products">
+
+                <div class="cart-heading">
+
+                    <h2>Shopping Bag</h2>
+
+                    <span id="item-count">0 Items</span>
+
+                </div>
+
+                <div class="cart-items" id="cart-items"></div>
+
+                <a href="collection.html" class="continue-shopping">
+
+                    ← Continue Shopping
+
+                </a>
+
+            </section>
+
+
+            <!-- ORDER SUMMARY -->
+            <aside class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <span id="subtotal">NPR 0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+
+                    <span>Calculated at checkout</span>
+
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total">
+
+                    <span>Total</span>
+
+                    <span id="total">NPR 0</span>
+
+                </div>
+
+                <a href="checkout.html" class="checkout-btn">
+
+                    Proceed to Checkout ↗
+
+                </a>
+
+                <p class="summary-note">
+
+                    Shipping charges will be confirmed at checkout.
+
+                </p>
+
+            </aside>
+
+        </div>
+
+
+        <!-- EMPTY CART -->
+        <div class="empty-cart" id="empty-cart" hidden>
+
+            <svg viewBox="0 0 24 24">
+                <path d="M5 7h14l2 15H3L5 7Z"/>
+                <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+            </svg>
+
+            <h2>Your shopping bag is empty.</h2>
+
+            <p>Find something beautiful from our collections.</p>
+
+            <a href="collection.html" class="shop-btn">
+
+                Explore Collections
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Flabia's Vision</p>
+
+        <a href="collection.html">Explore Collections</a>
+
+        <a href="https://www.instagram.com/flabias_vision/"
+           target="_blank" rel="noopener noreferrer">
+            Instagram ↗
+        </a>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // Get Cart Products
+
+        let cart = JSON.parse(
+            localStorage.getItem("cart") || "[]"
+        );
+
+        const cartItems = document.getElementById("cart-items");
+
+
+        // Format Price
+
+        function formatPrice(price) {
+
+            return `NPR ${price.toLocaleString("en-IN")}`;
+
+        }
+
+
+        // Display Cart Products
+
+        function displayCart() {
+
+            document.getElementById("cart-container").hidden =
+                cart.length === 0;
+
+            document.getElementById("empty-cart").hidden =
+                cart.length > 0;
+
+
+            cartItems.innerHTML = cart.map((product, index) => `
+
+                <article class="cart-item">
+
+                    <!-- Product Image -->
+                    <a href="product.html?id=${product.id}"
+                       class="product-image">
+
+                        <img src="${product.image}"
+                             alt="${product.name}">
+
+                    </a>
+
+
+                    <!-- Product Information -->
+                    <div class="product-info">
+
+                        <p class="category">
+
+                            ${product.category}
+
+                        </p>
+
+                        <a href="product.html?id=${product.id}">
+
+                            <h3>${product.name}</h3>
+
+                        </a>
+
+                        <p class="size">
+
+                            Size: ${product.size}
+
+                        </p>
+
+                        <p class="unit-price">
+
+                            ${formatPrice(product.price)}
+
+                        </p>
+
+
+                        <!-- Quantity Selection -->
+                        <div class="quantity-box">
+
+                            <button
+                                onclick="changeQuantity(${index}, -1)"
+                                aria-label="Decrease quantity"
+                                ${product.quantity <= 1 ? "disabled" : ""}>
+
+                                −
+
+                            </button>
+
+                            <span>${product.quantity}</span>
+
+                            <button
+                                onclick="changeQuantity(${index}, 1)"
+                                aria-label="Increase quantity">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Product Total -->
+                    <div class="item-actions">
+
+                        <button class="remove-btn"
+                                onclick="removeItem(${index})"
+                                aria-label="Remove ${product.name}">
+
+                            ×
+
+                        </button>
+
+                        <p class="item-total">
+
+                            ${formatPrice(product.price * product.quantity)}
+
+                        </p>
+
+                    </div>
+
+                </article>
+
+            `).join("");
+
+
+            updateSummary();
+
+        }
+
+
+        // Change Quantity
+
+        function changeQuantity(index, amount) {
+
+            const newQuantity =
+                cart[index].quantity + amount;
+
+            if (newQuantity < 1) return;
+
+            cart[index].quantity = newQuantity;
+
+            saveCart();
+
+        }
+
+
+        // Remove Product
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            saveCart();
+
+        }
+
+
+        // Save Cart
+
+        function saveCart() {
+
+            localStorage.setItem(
+                "cart",
+                JSON.stringify(cart)
+            );
+
+            displayCart();
+
+        }
+
+
+        // Update Order Summary
+
+        function updateSummary() {
+
+            const subtotal = cart.reduce((total, product) => {
+
+                return total + product.price * product.quantity;
+
+            }, 0);
+
+
+            const totalQuantity = cart.reduce((total, product) => {
+
+                return total + product.quantity;
+
+            }, 0);
+
+
+            document.getElementById("subtotal").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("total").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("cart-count").textContent =
+                totalQuantity;
+
+            document.getElementById("item-count").textContent =
+                `${totalQuantity} ${totalQuantity === 1 ? "Item" : "Items"}`;
+
+        }
+
+
+        // Initialize Cart
+
+        displayCart();
+
+
+        window.addEventListener("pageshow", () => {
+
+            cart = JSON.parse(
+                localStorage.getItem("cart") || "[]"
+            );
+
+            displayCart();
+
+        });
+
+        function updateWishlistCount() {
+
+    const wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    document.getElementById("wishlist-count").textContent =
+        wishlist.length;
+}
+
+updateWishlistCount();
+
+window.addEventListener("pageshow", updateWishlistCount);
+
+    </script>
+
+</body>
+</html>

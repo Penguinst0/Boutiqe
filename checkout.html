@@ -1,0 +1,756 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Flabia's Vision</title>
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="home.html" class="logo">Flabia's Vision</a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="collection.html">Collections</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+            <a href="wishlist.html" aria-label="Wishlist">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+                </svg>
+                <span id="wishlist-count">0</span>
+            </a>
+
+            <a href="cart.html" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24">
+                    <path d="M5 7h14l2 15H3L5 7Z"/>
+                    <path d="M8 9V5a4 4 0 0 1 8 0v4"/>
+                </svg>
+
+                <span id="cart-count">0</span>
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- CHECKOUT HERO -->
+    <section class="checkout-hero">
+
+        <h1>Checkout</h1>
+
+        <div class="checkout-steps">
+
+            <a href="cart.html">Shopping Bag</a>
+
+            <span>—</span>
+
+            <span class="active-step">Checkout</span>
+
+            <span>—</span>
+
+            <span>Confirmation</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHECKOUT SECTION -->
+    <main class="checkout-section">
+
+        <div class="checkout-container" id="checkout-container">
+
+
+            <!-- CHECKOUT FORM -->
+            <form class="checkout-form" id="checkout-form">
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <section class="form-section">
+
+                    <h2>Contact Information</h2>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address *</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter your email"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number *</label>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               placeholder="+977"
+                               autocomplete="tel"
+                               required>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SHIPPING INFORMATION -->
+
+                <section class="form-section">
+
+                    <h2>Shipping Address</h2>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="first-name">First Name *</label>
+
+                            <input type="text"
+                                   id="first-name"
+                                   name="firstName"
+                                   autocomplete="given-name"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="last-name">Last Name *</label>
+
+                            <input type="text"
+                                   id="last-name"
+                                   name="lastName"
+                                   autocomplete="family-name"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="country">Country *</label>
+
+                        <select id="country"
+                                name="country"
+                                autocomplete="country-name"
+                                required>
+
+                            <option value="Nepal">Nepal</option>
+
+                            <option value="Other">Outside Nepal</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group"
+                         id="international-country"
+                         hidden>
+
+                        <label for="other-country">Country Name *</label>
+
+                        <input type="text"
+                               id="other-country"
+                               name="otherCountry">
+
+                    </div>
+
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="province">Province / State *</label>
+
+                            <input type="text"
+                                   id="province"
+                                   name="province"
+                                   autocomplete="address-level1"
+                                   required>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="city">City *</label>
+
+                            <input type="text"
+                                   id="city"
+                                   name="city"
+                                   autocomplete="address-level2"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="address">Street Address *</label>
+
+                        <input type="text"
+                               id="address"
+                               name="address"
+                               placeholder="Street, house number, locality"
+                               autocomplete="street-address"
+                               required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="landmark">Nearest Landmark</label>
+
+                        <input type="text"
+                               id="landmark"
+                               name="landmark"
+                               placeholder="Optional">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="postal-code">Postal Code</label>
+
+                        <input type="text"
+                               id="postal-code"
+                               name="postalCode"
+                               autocomplete="postal-code">
+
+                    </div>
+
+                </section>
+
+
+                <!-- SHIPPING METHOD -->
+
+                <section class="form-section">
+
+                    <h2>Shipping Method</h2>
+
+                    <div class="shipping-method">
+
+                        <span>Standard Delivery</span>
+
+                        <span>To be confirmed</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PAYMENT METHODS -->
+
+                <section class="form-section">
+
+                    <h2>Payment Method</h2>
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="payment"
+                               value="Cash on Delivery"
+                               checked
+                               required>
+
+                        <span>Cash on Delivery</span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="payment"
+                               value="Bank Transfer"
+                               required>
+
+                        <span>Bank Transfer</span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="payment"
+                               value="eSewa"
+                               required>
+
+                        <span>eSewa</span>
+
+                    </label>
+
+                    <label class="payment-option">
+
+                        <input type="radio"
+                               name="payment"
+                               value="Khalti"
+                               required>
+
+                        <span>Khalti</span>
+
+                    </label>
+
+                    <p class="payment-note">
+
+                        Payment options are for demonstration.
+                        Online payments are not connected.
+
+                    </p>
+
+                </section>
+
+
+                <!-- ADDITIONAL NOTES -->
+
+                <section class="form-section">
+
+                    <h2>Order Notes</h2>
+
+                    <div class="form-group">
+
+                        <label for="notes">Additional Instructions</label>
+
+                        <textarea id="notes"
+                                  name="notes"
+                                  rows="4"
+                                  placeholder="Any special delivery instructions..."></textarea>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CHECKOUT BUTTON -->
+
+                <button type="submit" class="place-order">
+
+                    Review Order ↗
+
+                </button>
+
+                <a href="cart.html" class="return-cart">
+
+                    ← Return to Shopping Bag
+
+                </a>
+
+            </form>
+
+
+            <!-- ORDER SUMMARY -->
+
+            <aside class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div id="checkout-items"></div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <span id="subtotal">NPR 0</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+
+                    <span>To be confirmed</span>
+
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row total">
+
+                    <span>Estimated Total</span>
+
+                    <span id="total">NPR 0</span>
+
+                </div>
+
+                <p class="summary-note">
+
+                    Shipping and payment arrangements are subject
+                    to confirmation.
+
+                </p>
+
+            </aside>
+
+        </div>
+
+
+        <!-- EMPTY CART -->
+
+        <section class="empty-checkout" id="empty-checkout" hidden>
+
+            <h2>Your shopping bag is empty.</h2>
+
+            <p>Find something beautiful from our collections.</p>
+
+            <a href="collection.html" class="primary-btn">
+
+                Explore Collections
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- ORDER REVIEW DIALOG -->
+
+    <dialog id="order-dialog" class="order-dialog">
+
+        <button class="close-dialog"
+                id="close-dialog"
+                aria-label="Close review">
+            ×
+        </button>
+
+        <h2>Review Your Order</h2>
+
+        <p class="review-note">
+
+            This is a frontend demonstration.
+            Your order has not been sent and no payment has been collected.
+
+        </p>
+
+        <div id="review-details"></div>
+
+        <button id="confirm-order" class="primary-btn">
+
+            Complete Demo Order
+
+        </button>
+
+    </dialog>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <p>© 2026 Flabia's Vision</p>
+
+        <a href="collection.html">Explore Collections</a>
+
+        <a href="https://www.instagram.com/flabias_vision/"
+           target="_blank" rel="noopener noreferrer">
+
+            Instagram ↗
+
+        </a>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Get Cart Products
+
+        let cart = JSON.parse(
+            localStorage.getItem("cart") || "[]"
+        );
+
+        const form = document.getElementById("checkout-form");
+
+        const orderDialog = document.getElementById("order-dialog");
+
+        const country = document.getElementById("country");
+
+
+        // Format Price
+
+        function formatPrice(price) {
+
+            return `NPR ${price.toLocaleString("en-IN")}`;
+
+        }
+
+
+        // Calculate Total
+
+        function calculateTotal() {
+
+            return cart.reduce((total, product) => {
+
+                return total + product.price * product.quantity;
+
+            }, 0);
+
+        }
+
+
+        // Display Checkout Products
+
+        function displayCheckout() {
+
+            const empty = cart.length === 0;
+
+            document.getElementById("checkout-container").hidden =
+                empty;
+
+            document.getElementById("empty-checkout").hidden =
+                !empty;
+
+
+            document.getElementById("checkout-items").innerHTML =
+                cart.map(product => `
+
+                    <article class="checkout-item">
+
+                        <div class="item-image">
+
+                            <a href="product.html?id=${product.id}">
+
+                                <img src="${product.image}"
+                                     alt="${product.name}">
+
+                            </a>
+
+                            <span class="quantity-badge">
+
+                                ${product.quantity}
+
+                            </span>
+
+                        </div>
+
+                        <div class="item-info">
+
+                            <a href="product.html?id=${product.id}">
+
+                                <h3>${product.name}</h3>
+
+                            </a>
+
+                            <p>${product.size}</p>
+
+                        </div>
+
+                        <p class="item-price">
+
+                            ${formatPrice(product.price * product.quantity)}
+
+                        </p>
+
+                    </article>
+
+                `).join("");
+
+
+            const subtotal = calculateTotal();
+
+            document.getElementById("subtotal").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("total").textContent =
+                formatPrice(subtotal);
+
+
+            const quantity = cart.reduce((total, product) => {
+
+                return total + product.quantity;
+
+            }, 0);
+
+
+            document.getElementById("cart-count").textContent =
+                quantity;
+
+        }
+
+
+        // International Country Input
+
+        country.addEventListener("change", () => {
+
+            const international = country.value === "Other";
+
+            document.getElementById("international-country").hidden =
+                !international;
+
+            document.getElementById("other-country").required =
+                international;
+
+        });
+
+
+        // Review Order
+
+        form.addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            if (cart.length === 0) return;
+
+            const data = new FormData(form);
+
+            const customerName =
+                `${data.get("firstName")} ${data.get("lastName")}`;
+
+            const customerCountry =
+                data.get("country") === "Other"
+                ? data.get("otherCountry")
+                : data.get("country");
+
+            const review = document.getElementById("review-details");
+
+            review.replaceChildren();
+
+
+            const details = [
+
+                ["Customer", customerName],
+
+                ["Email", data.get("email")],
+
+                ["Phone", data.get("phone")],
+
+                ["Address",
+                    `${data.get("address")}, ${data.get("city")}, ${customerCountry}`
+                ],
+
+                ["Payment", data.get("payment")],
+
+                ["Estimated Total", formatPrice(calculateTotal())]
+
+            ];
+
+
+            details.forEach(([label, value]) => {
+
+                const row = document.createElement("div");
+
+                row.className = "review-row";
+
+                const name = document.createElement("strong");
+
+                name.textContent = label;
+
+                const text = document.createElement("span");
+
+                text.textContent = value;
+
+                row.append(name, text);
+
+                review.appendChild(row);
+
+            });
+
+
+            orderDialog.showModal();
+
+        });
+
+
+        // Complete Demonstration Order
+
+        document.getElementById("confirm-order").onclick = () => {
+
+            orderDialog.close();
+
+            document.getElementById("checkout-container").innerHTML = `
+
+                <section class="order-success">
+
+                    <div class="success-icon">✓</div>
+
+                    <h2>Thank You!</h2>
+
+                    <p>Your demo checkout is complete.</p>
+
+                    <p>
+                        No actual order was submitted or payment processed.
+                        Your shopping bag has been preserved.
+                    </p>
+
+                    <a href="home.html" class="primary-btn">
+
+                        Return to Home
+
+                    </a>
+
+                    <a href="cart.html" class="return-cart">
+
+                        Return to Shopping Bag
+
+                    </a>
+
+                </section>
+
+            `;
+
+            document.querySelector(".active-step").textContent =
+                "Demo Complete";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        };
+
+
+        // Close Dialog
+
+        document.getElementById("close-dialog").onclick = () => {
+
+            orderDialog.close();
+
+        };
+
+
+        // Initialize Checkout
+
+        displayCheckout();
+
+        function updateWishlistCount() {
+
+    const wishlist = JSON.parse(
+        localStorage.getItem("wishlist") || "[]"
+    );
+
+    document.getElementById("wishlist-count").textContent =
+        wishlist.length;
+}
+
+updateWishlistCount();
+
+window.addEventListener("pageshow", updateWishlistCount);
+
+    </script>
+
+</body>
+</html>
